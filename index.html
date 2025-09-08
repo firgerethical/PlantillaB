@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de Verdad - Plantilla B</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <header>
+            <h1>Plantilla B</h1>
+            <p class="descripcion">
+                Plantilla: <span class="expresion-plantilla">[ ( <span class="placeholder">□</span> p <span class="placeholder">□</span> q ) <span class="placeholder">□</span> <span class="placeholder">□</span> r ] <span class="placeholder">□</span> [ ( <span class="placeholder">□</span> r <span class="placeholder">□</span> <span class="placeholder">□</span> t ) <span class="placeholder">□</span> ( q <span class="placeholder">□</span> t ) ]</span>
+            </p>
+        </header>
+
+        <div class="tarjeta">
+            <div class="instrucciones">
+                Selecciona un operador disponible <span class="placeholder">□</span> en la plantilla.
+            </div>
+
+            <div class="contenedor-vista-previa">
+                <strong>Expresión:</strong>
+                <div id="expresionActual" class="expresion-vista-previa">
+                    [ ( <span class="operador-pendiente">□</span> p <span class="operador-pendiente">□</span> q ) <span class="operador-pendiente">□</span> <span class="operador-pendiente">□</span> r ] <span class="operador-pendiente">□</span> [ ( <span class="operador-pendiente">□</span> r <span class="operador-pendiente">□</span> <span class="operador-pendiente">□</span> t ) <span class="operador-pendiente">□</span> ( q <span class="operador-pendiente">□</span> t ) ]
+                </div>
+                <span id="etiquetaEstado" class="etiqueta-estado">Configuración incompleta</span>
+            </div>
+
+            <div class="cuadricula-operadores">
+                <div class="campo-operador">
+                    <label for="unario1" class="etiqueta-campo">U1 (antes de p):</label>
+                    <select id="unario1">
+                        <option value="">( )</option>
+                        <option value="¬">¬ (negación)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario1" class="etiqueta-campo">B1 (p □ q):</label>
+                    <select id="binario1">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario2" class="etiqueta-campo">B2 (resultado □ r):</label>
+                    <select id="binario2">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="unario2" class="etiqueta-campo">U2 (antes de r):</label>
+                    <select id="unario2">
+                        <option value="">( )</option>
+                        <option value="¬">¬ (negación)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario3" class="etiqueta-campo">B3 (r □ t):</label>
+                    <select id="binario3">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="unario3" class="etiqueta-campo">U3 (antes de t):</label>
+                    <select id="unario3">
+                        <option value="">( )</option>
+                        <option value="¬">¬ (negación)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario4" class="etiqueta-campo">B4 (subgrupo □ (q □ t)):</label>
+                    <select id="binario4">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario5" class="etiqueta-campo">B5 (q □ t):</label>
+                    <select id="binario5">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+
+                <div class="campo-operador">
+                    <label for="binario6" class="etiqueta-campo">B6 (Conclucion):</label>
+                    <select id="binario6">
+                        <option value="">Seleccionar</option>
+                        <option value="∧">∧ (y)</option>
+                        <option value="∨">∨ (o)</option>
+                        <option value="→">→ (condicional)</option>
+                        <option value="↔">↔ (bicondicional)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="contenedor-controles">
+                <button id="botonEjemplo" class="boton-secundario">Cargar caso B</button>
+                <button id="botonGenerar" class="boton-principal" disabled>Generar Tabla de Verdad</button>
+            </div>
+
+            <div id="mensajeError" class="mensaje-advertencia"></div>
+
+            <div class="contenedor-ayuda">
+                <p class="texto-ayuda">
+                    <strong>Ayuda:</strong> Selecciona todos los operadores binarios requeridos para completar la expresión.
+                </p>
+                <p class="texto-ayuda">
+                    <strong>Operadores:</strong> ∧ (conjunción), ∨ (disyunción), → (condicional), ↔ (bicondicional), ¬ (negación)
+                </p>
+                <p class="texto-ayuda">
+                    <strong>Nombre:</strong> Rodríguez Ramírez Ricardo
+                </p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div id="contenedorTabla" class="contenedor-tabla"></div>
+        </div>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+
+
+</body>
+</html>
