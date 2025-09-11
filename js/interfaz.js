@@ -6,10 +6,12 @@ export function actualizarVistaPrevia() {
     const cfg = leerConfiguracionOperadores();
     const expresion = `[ ( ${cfg.unario1}p ${cfg.binario1} q ) ${cfg.binario2} ${cfg.unario2}r ] ${cfg.binario6} [ ( ${cfg.unario2}r ${cfg.binario3} ${cfg.unario3}t ) ${cfg.binario4} ( q ${cfg.binario5} t ) ]`;
     elementosDOM.expresionActual.innerHTML = expresion;
-    elementosDOM.botonGenerar.disabled = !Object.values(cfg).every(v => v);
+    elementosDOM.botonGenerar.disabled = false;
+    elementosDOM.mensajeError.textContent = '';
+    elementosDOM.etiquetaEstado.textContent = 'Configuración válida. Puede generar la tabla de verdad.';
 }
 
-// Ejemplo cargado
+// Caso de us para plantilla B
 export function establecerEjemplo() {
     elementosDOM.unario1.value = '¬';
     elementosDOM.binario1.value = '→';

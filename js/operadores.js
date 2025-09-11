@@ -5,6 +5,7 @@ export const OPERADORES_UNARIOS = {
 };
 
 export const OPERADORES_BINARIOS = {
+    '': (a, b) => b,
     '∧': (a, b) => a && b,
     '∨': (a, b) => a || b,
     '→': (a, b) => (!a) || b,

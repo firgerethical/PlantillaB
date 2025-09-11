@@ -1,4 +1,4 @@
-// Trae los elementos del DOM necesarios para la configuración
+// TRAER DATOS DEL DOM
 export const elementosDOM = {
     unario1: document.getElementById('unario1'),
     binario1: document.getElementById('binario1'),

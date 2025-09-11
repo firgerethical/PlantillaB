@@ -35,7 +35,7 @@ export function construirPasosEvaluacion(cfg) {
         },
         {
             clave: 'resultadoFinal',
-            etiqueta: `[(U1 p B1 q) ${cfg.binario2} U2 r] ${cfg.binario6} [(U2 r B3 U3 t) ${cfg.binario4} (q ${cfg.binario5} t)]`,
+            etiqueta: `${envolver(`[${generarEtiquetaUnaria(cfg.unario1, 'p')} ${cfg.binario1} q] ${cfg.binario2} ${generarEtiquetaUnaria(cfg.unario2, 'r')}`)} ${cfg.binario6} ${envolver(`[${generarEtiquetaUnaria(cfg.unario2, 'r')} ${cfg.binario3} ${generarEtiquetaUnaria(cfg.unario3, 't')}] ${cfg.binario4} (q ${cfg.binario5} t)`)}`,
             funcionEvaluacion: ({valoresIntermedios}) =>
                 OPERADORES_BINARIOS[cfg.binario6](valoresIntermedios.ladoIzquierdo, valoresIntermedios.ladoDerecho)
         }
